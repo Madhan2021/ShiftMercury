@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shift Mercury — Build Smarter. Grow Faster.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --accent3: #ff6b6b;
+      --text: #f0f0f8;
+      --muted: #7a7a9a;
+      --tag-bg: rgba(108,99,255,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: pulse-glow 6s ease-in-out infinite;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,170,0.1) 0%, transparent 70%);
+      top: 30%; left: 65%;
+      pointer-events: none;
+      animation: pulse-glow 8s ease-in-out infinite 2s;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tag-bg);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #a9a4ff;
+      margin-bottom: 32px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease 0.1s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 44px;
+      animation: fadeUp 0.8s ease 0.2s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s ease 0.3s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #7c74ff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(108,99,255,0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: var(--surface2);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 80px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s ease 0.5s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── MARQUEE STRIP ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: var(--surface);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      width: max-content;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 14px;
+      white-space: nowrap;
+    }
+
+    .marquee-item span { color: var(--accent2); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION LAYOUT ── */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 480px;
+      font-size: 1rem;
+      margin-bottom: 60px;
+    }
+
+    /* ── PRODUCTS GRID ── */
+    .products { background: var(--bg); }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover { border-color: rgba(108,99,255,0.3); transform: translateY(-4px); }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .card-icon.purple { background: rgba(108,99,255,0.15); }
+    .card-icon.teal { background: rgba(0,212,170,0.12); }
+    .card-icon.red { background: rgba(255,107,107,0.12); }
+    .card-icon.gold { background: rgba(255,193,69,0.12); }
+    .card-icon.blue { background: rgba(96,165,250,0.12); }
+    .card-icon.pink { background: rgba(244,114,182,0.12); }
+
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--tag-bg);
+      color: #a9a4ff;
+      border: 1px solid rgba(108,99,255,0.2);
+    }
+
+    /* ── FEATURED PRODUCT ── */
+    .featured-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .featured-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-visual::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,170,0.2) 0%, transparent 70%);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .win-dot.r { background: #ff5f57; }
+    .win-dot.y { background: #febc2e; }
+    .win-dot.g { background: #28c840; }
+
+    .mock-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .mock-row .label { color: var(--muted); }
+    .mock-row .value { color: var(--accent2); font-weight: 600; }
+
+    .mock-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 60px;
+      margin-top: 16px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(to top, var(--accent), var(--accent2));
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .bar:hover { opacity: 1; }
+
+    /* ── WHY US ── */
+    .why { background: var(--surface); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .why-item {
+      background: var(--surface);
+      padding: 36px 28px;
+      transition: background 0.2s;
+    }
+
+    .why-item:hover { background: var(--surface2); }
+
+    .why-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .why-item h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .why-item p { font-size: 0.83rem; color: var(--muted); }
+
+    /* ── FOUNDERS ── */
+    .founders { background: var(--bg); }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .founder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 0;
+    }
+
+    .founder-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .founder-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent2), #60a5fa); }
+    .founder-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent3), #f472b6); }
+
+    .founder-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.12); }
+
+    .founder-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .founder-card:nth-child(1) .founder-avatar {
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+    }
+    .founder-card:nth-child(2) .founder-avatar {
+      background: linear-gradient(135deg, var(--accent2), #60a5fa);
+    }
+    .founder-card:nth-child(3) .founder-avatar {
+      background: linear-gradient(135deg, var(--accent3), #f472b6);
+    }
+
+    .founder-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .founder-role {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .founder-bio {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(108,99,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+
+    .cta-band p {
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto 36px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    input, textarea, select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(108,99,255,0.5);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .form-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      align-self: flex-start;
+    }
+
+    .form-btn:hover {
+      background: #7c74ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(108,99,255,0.4);
+    }
+
+    .contact-info h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p { color: var(--muted); font-size: 0.93rem; margin-bottom: 36px; }
+
+    .contact-items { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      background: var(--surface2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--tag-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text .label { font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
+    .contact-item-text .value { font-size: 0.9rem; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 60px 60px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .logo { margin-bottom: 14px; }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h5 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-socials { display: flex; gap: 12px; }
+
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 60px 24px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .featured-row { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .founders-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 28px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.6rem; letter-spacing: -1px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 20px; padding-top: 32px; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">SM</div>
+    Shift Mercury
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#founders">Founders</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Transforming Businesses Through Technology
+  </div>
+
+  <h1>
+    Build Smarter.<br>
+    <span class="gradient-text">Grow Faster.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Shift Mercury builds powerful software for e-commerce, ERP, CRM, billing, and digital marketing — everything your business needs to scale.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">Explore Products ↓</a>
+    <a href="#contact" class="btn-secondary">Talk to Us</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Product Lines</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Co-Founders</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Custom Built</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">E-Commerce <span>✦</span></div>
+    <div class="marquee-item">ERP Solutions <span>✦</span></div>
+    <div class="marquee-item">CRM Software <span>✦</span></div>
+    <div class="marquee-item">Billing Systems <span>✦</span></div>
+    <div class="marquee-item">Digital Marketing <span>✦</span></div>
+    <div class="marquee-item">Social Media <span>✦</span></div>
+    <div class="marquee-item">Business Automation <span>✦</span></div>
+    <div class="marquee-item">IT Consulting <span>✦</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item">E-Commerce <span>✦</span></div>
+    <div class="marquee-item">ERP Solutions <span>✦</span></div>
+    <div class="marquee-item">CRM Software <span>✦</span></div>
+    <div class="marquee-item">Billing Systems <span>✦</span></div>
+    <div class="marquee-item">Digital Marketing <span>✦</span></div>
+    <div class="marquee-item">Social Media <span>✦</span></div>
+    <div class="marquee-item">Business Automation <span>✦</span></div>
+    <div class="marquee-item">IT Consulting <span>✦</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-label">What We Build</div>
+      <h2>Products Built for<br>Real Business Needs</h2>
+    </div>
+    <p class="section-desc" style="margin-bottom:0;">From storefronts to back-office automation — our software is designed to work the way your business does.</p>
+  </div>
+
+  <div class="grid-3 reveal">
+    <div class="card">
+      <div class="card-icon purple">🛒</div>
+      <h3>E-Commerce Platform</h3>
+      <p>Full-featured online store solutions with inventory, payments, cart, analytics, and mobile-first design built for conversions.</p>
+      <span class="card-tag">E-Commerce</span>
+    </div>
+    <div class="card">
+      <div class="card-icon teal">⚙️</div>
+      <h3>ERP Software</h3>
+      <p>Enterprise Resource Planning that ties together procurement, production, finance, HR, and logistics in one unified dashboard.</p>
+      <span class="card-tag">Enterprise</span>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">👥</div>
+      <h3>CRM System</h3>
+      <p>Track leads, manage pipelines, automate follow-ups, and close deals faster with our intelligent customer relationship platform.</p>
+      <span class="card-tag">Sales</span>
+    </div>
+    <div class="card">
+      <div class="card-icon gold">🧾</div>
+      <h3>Billing & Invoicing</h3>
+      <p>Generate GST-compliant invoices, manage subscriptions, track payments, and automate collections with our billing engine.</p>
+      <span class="card-tag">Finance</span>
+    </div>
+    <div class="card">
+      <div class="card-icon red">📣</div>
+      <h3>Digital Marketing</h3>
+      <p>SEO, performance ads, email campaigns, and landing pages — a full-stack growth engine to drive traffic and revenue.</p>
+      <span class="card-tag">Marketing</span>
+    </div>
+    <div class="card">
+      <div class="card-icon pink">📲</div>
+      <h3>Social Media Promotions</h3>
+      <p>Content strategy, creative production, scheduling, and analytics across Instagram, Facebook, LinkedIn, and beyond.</p>
+      <span class="card-tag">Social</span>
+    </div>
+  </div>
+
+  <!-- Featured mockup -->
+  <div class="featured-row reveal">
+    <div>
+      <div class="section-label">Spotlight</div>
+      <h2>Unified Business Dashboard</h2>
+      <p style="color: var(--muted); margin-bottom: 28px; font-size: 0.95rem; max-width: 420px;">All your business data — sales, inventory, customers, and marketing — in one real-time command center designed for decision-makers.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex;">Request a Demo →</a>
+    </div>
+    <div class="featured-visual">
+      <div>
+        <div class="window-bar">
+          <div class="win-dot r"></div>
+          <div class="win-dot y"></div>
+          <div class="win-dot g"></div>
+        </div>
+        <div class="mock-row"><span class="label">Total Revenue</span><span class="value">₹ 24,89,450</span></div>
+        <div class="mock-row"><span class="label">Orders Today</span><span class="value">1,284</span></div>
+        <div class="mock-row"><span class="label">Active Customers</span><span class="value">8,320</span></div>
+        <div class="mock-row"><span class="label">Pending Invoices</span><span class="value" style="color:#ff6b6b;">₹ 3,12,000</span></div>
+      </div>
+      <div class="mock-chart">
+        <div class="bar" style="height:40%"></div>
+        <div class="bar" style="height:65%"></div>
+        <div class="bar" style="height:50%"></div>
+        <div class="bar" style="height:80%"></div>
+        <div class="bar" style="height:60%"></div>
+        <div class="bar" style="height:90%"></div>
+        <div class="bar" style="height:75%"></div>
+        <div class="bar" style="height:100%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="reveal" style="text-align:center; margin-bottom: 52px;">
+    <div class="section-label" style="justify-content:center;">Why Shift Mercury</div>
+    <h2>Built Different.<br>Delivered Right.</h2>
+  </div>
+
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <h4>Custom-First Approach</h4>
+      <p>No one-size-fits-all templates. Every solution is architected around your specific business workflow.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <h4>Scalable Architecture</h4>
+      <p>Built to grow with you — from 10 transactions to 10 million, our systems scale without breaking.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <h4>Full-Stack Team</h4>
+      <p>Design, development, marketing, and support — everything under one roof for seamless execution.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <h4>Post-Launch Support</h4>
+      <p>We don't disappear after delivery. Dedicated support and iteration ensures your product keeps improving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders" id="founders">
+  <div class="reveal" style="text-align:center; margin-bottom: 52px;">
+    <div class="section-label" style="justify-content:center;">Meet the Team</div>
+    <h2>The Minds Behind<br>Shift Mercury</h2>
+  </div>
+
+  <div class="founders-grid reveal">
+    <div class="founder-card">
+      <div class="founder-avatar">MR</div>
+      <div class="founder-name">Madhan Raj M</div>
+      <div class="founder-role">Co-Founder & CEO</div>
+      <p class="founder-bio">Visionary leader driving the product and business strategy at Shift Mercury. Passionate about building technology that solves real problems for Indian businesses.</p>
+    </div>
+    <div class="founder-card">
+      <div class="founder-avatar">DN</div>
+      <div class="founder-name">Dilshad Nirmal</div>
+      <div class="founder-role">Co-Founder & CTO</div>
+      <p class="founder-bio">Full-stack architect with deep expertise in scalable systems, cloud infrastructure, and building enterprise-grade software products from the ground up.</p>
+    </div>
+    <div class="founder-card">
+      <div class="founder-avatar">SB</div>
+      <div class="founder-name">Subash</div>
+      <div class="founder-role">Co-Founder & CMO</div>
+      <p class="founder-bio">Growth specialist and creative strategist, leading digital marketing and brand building initiatives to help clients and Shift Mercury grow at scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band reveal">
+  <div class="section-label" style="justify-content:center;">Ready to Start?</div>
+  <h2>Your Business Deserves<br>Better Software</h2>
+  <p>Let's talk about what you're building. From a quick consultation to a full product build, we're ready when you are.</p>
+  <div class="cta-actions">
+    <a href="#contact" class="btn-primary">Start a Project →</a>
+    <a href="#products" class="btn-secondary">View Products</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface);">
+  <div class="reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's Build Something<br>Great Together</h2>
+    <p class="section-desc">Tell us about your project and we'll get back to you within 24 hours.</p>
+  </div>
+
+  <div class="contact-grid reveal">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Email Address" required />
+      </div>
+      <input type="text" placeholder="Company / Business Name" />
+      <select>
+        <option value="" disabled selected>What are you looking for?</option>
+        <option>E-Commerce Platform</option>
+        <option>ERP Software</option>
+        <option>CRM System</option>
+        <option>Billing Software</option>
+        <option>Digital Marketing</option>
+        <option>Social Media Promotion</option>
+        <option>Custom Solution</option>
+      </select>
+      <textarea placeholder="Tell us about your project..."></textarea>
+      <button type="submit" class="form-btn">Send Message →</button>
+    </form>
+
+    <div class="contact-info">
+      <h3>We're based in India,<br>working globally.</h3>
+      <p>Whether you're a startup or an enterprise, we're here to help you move faster with the right technology.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <div class="label">Email us</div>
+            <div class="value">hello@shiftmercury.in</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text">
+            <div class="label">Call / WhatsApp</div>
+            <div class="value">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Location</div>
+            <div class="value">Chennai / Remote, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <div class="label">Response Time</div>
+            <div class="value">Within 24 hours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom: 16px; display:inline-flex;">
+        <div class="logo-mark">SM</div>
+        Shift Mercury
+      </a>
+      <p>An IT company building powerful software for e-commerce, enterprise, and growing businesses across India.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="#">E-Commerce</a></li>
+        <li><a href="#">ERP Software</a></li>
+        <li><a href="#">CRM System</a></li>
+        <li><a href="#">Billing & Invoicing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Digital Marketing</a></li>
+        <li><a href="#">Social Media</a></li>
+        <li><a href="#">IT Consulting</a></li>
+        <li><a href="#">Custom Development</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#founders">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Shift Mercury. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#" class="social-link" title="LinkedIn">in</a>
+      <a href="#" class="social-link" title="Twitter">𝕏</a>
+      <a href="#" class="social-link" title="Instagram">ig</a>
+      <a href="#" class="social-link" title="WhatsApp">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'var(--accent2)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  });
+</script>
+</body>
+</html>
